@@ -284,7 +284,7 @@ fun PaddingSectionTitle(
                 color = DeepBrown
             )
         )
-        TextTextButton(onClick = onSeeAllClick) {
+        TextButton(onClick = onSeeAllClick) {
             Text(
                 text = "View All",
                 color = DarkMaroon,
