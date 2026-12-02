@@ -184,7 +184,7 @@ fun OrderTrackingScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                val statuses = listOf("Order Placed", "Preparing", "Ready for Pickup", "Completed")
+                                val statuses = listOf("Pending Confirmation", "Order Placed", "Preparing", "Ready for Pickup", "Completed")
                                 statuses.forEach { st ->
                                     val isCurrent = order.orderStatus == st
                                     Button(
@@ -306,12 +306,13 @@ fun OrderItemCard(
 
 @Composable
 fun OrderStatusTimeline(currentStatus: String) {
-    val steps = listOf("Order Placed", "Preparing", "Ready for Pickup", "Completed")
+    val steps = listOf("Pending Confirmation", "Order Placed", "Preparing", "Ready for Pickup", "Completed")
     val currentIndex = when (currentStatus) {
-        "Order Placed" -> 0
-        "Preparing" -> 1
-        "Ready for Pickup" -> 2
-        "Completed" -> 3
+        "Pending Confirmation" -> 0
+        "Order Placed" -> 1
+        "Preparing" -> 2
+        "Ready for Pickup" -> 3
+        "Completed" -> 4
         else -> 0
     }
 

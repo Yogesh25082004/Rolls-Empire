@@ -12,6 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rollsempire.app.ui.theme.StatusCompleted
+import com.rollsempire.app.ui.theme.StatusPending
 import com.rollsempire.app.ui.theme.StatusPlaced
 import com.rollsempire.app.ui.theme.StatusPreparing
 import com.rollsempire.app.ui.theme.StatusReady
@@ -22,6 +23,7 @@ fun StatusChip(
     modifier: Modifier = Modifier
 ) {
     val (bgColor, textColor) = when (status) {
+        "Pending Confirmation" -> Pair(StatusPending.copy(alpha = 0.15f), StatusPending)
         "Order Placed" -> Pair(StatusPlaced.copy(alpha = 0.15f), StatusPlaced)
         "Preparing" -> Pair(StatusPreparing.copy(alpha = 0.15f), StatusPreparing)
         "Ready for Pickup" -> Pair(StatusReady.copy(alpha = 0.15f), StatusReady)

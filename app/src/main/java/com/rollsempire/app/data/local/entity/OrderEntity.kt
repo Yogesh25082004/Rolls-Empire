@@ -11,6 +11,6 @@ data class OrderEntity(
     val phoneNumber: String,
     val deliveryAddress: String,
     val totalAmount: Double,
-    val orderStatus: String, // "Order Placed", "Preparing", "Ready for Pickup", "Completed"
+    val orderStatus: String, // "Pending Confirmation", "Order Placed", "Preparing", "Ready for Pickup", "Completed"
     val orderDate: Long
 )

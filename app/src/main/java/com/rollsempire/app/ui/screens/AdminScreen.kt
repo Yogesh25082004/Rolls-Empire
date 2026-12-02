@@ -203,7 +203,7 @@ fun AdminOrderCard(
             Spacer(modifier = Modifier.height(4.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                val statuses = listOf("Order Placed", "Preparing", "Ready for Pickup", "Completed")
+                val statuses = listOf("Pending Confirmation", "Order Placed", "Preparing", "Ready for Pickup", "Completed")
                 statuses.forEach { st ->
                     val isSelected = order.orderStatus == st
                     FilterChip(

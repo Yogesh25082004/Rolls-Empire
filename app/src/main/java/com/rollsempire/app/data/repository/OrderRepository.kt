@@ -38,7 +38,7 @@ class OrderRepository(
             phoneNumber = phoneNumber,
             deliveryAddress = deliveryAddress,
             totalAmount = totalAmount,
-            orderStatus = "Order Placed",
+            orderStatus = "Pending Confirmation",
             orderDate = timestamp
         )
 

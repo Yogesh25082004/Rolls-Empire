@@ -20,6 +20,7 @@ val VegGreen = Color(0xFF2E7D32)
 val NonVegRed = Color(0xFFC62828)
 
 val StatusPlaced = Color(0xFF1976D2)
+val StatusPending = Color(0xFFFBC02D)
 val StatusPreparing = Color(0xFFF57C00)
 val StatusReady = Color(0xFF7B1FA2)
 val StatusCompleted = Color(0xFF388E3C)
