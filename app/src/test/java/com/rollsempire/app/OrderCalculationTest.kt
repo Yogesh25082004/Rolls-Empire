@@ -10,7 +10,7 @@ class OrderCalculationTest {
     fun testOrderGrandTotalWithPackagingFee() {
         val items = listOf(
             OrderItemEntity(orderItemId = 1, orderId = "RE-1001", foodId = 1, foodName = "Aloo Tikki Roll", quantity = 2, price = 55.0),
-            OrderItemEntity(orderItemId = 2, orderId = "RE-1001", foodId = 2, foodName = "Mushroom Roll", quantity = 1, price = 75.0)
+            OrderItemEntity(orderItemId = 2, orderId = "RE-1001", foodId = 2, foodName = "Mushroom Roll", quantity = 1, price = 75.0),
             OrderItemEntity(orderItemId = 3, orderId = "RE-1001", foodId = 3, foodName = "Malai Chaap Roll", quantity = 1, price = 65.0)
         )
 
@@ -18,6 +18,6 @@ class OrderCalculationTest {
         val packagingFee = 15.0
         val grandTotal = itemsTotal + packagingFee
 
-        assertEquals(200.0, grandTotal, 0.001)
+        assertEquals(265.0, grandTotal, 0.001)
     }
 }

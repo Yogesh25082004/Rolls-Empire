@@ -19,8 +19,11 @@ class ViewModelFactory(
             modelClass.isAssignableFrom(CartViewModel::class.java) -> {
                 CartViewModel(app.cartRepository) as T
             }
+            modelClass.isAssignableFrom(AuthViewModel::class.java) -> {
+                AuthViewModel(app.userRepository) as T
+            }
             modelClass.isAssignableFrom(CheckoutViewModel::class.java) -> {
-                CheckoutViewModel(app.cartRepository, app.orderRepository) as T
+                CheckoutViewModel(app.cartRepository, app.orderRepository, app.userRepository) as T
             }
             modelClass.isAssignableFrom(OrderViewModel::class.java) -> {
                 OrderViewModel(app.orderRepository) as T

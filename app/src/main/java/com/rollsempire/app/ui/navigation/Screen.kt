@@ -2,6 +2,7 @@ package com.rollsempire.app.ui.navigation
 
 sealed class Screen(val route: String, val title: String = "") {
     object Splash : Screen("splash", "Splash")
+    object Auth : Screen("auth", "Login")
     object Home : Screen("home", "Home")
     object Menu : Screen("menu", "Menu")
     object FoodDetail : Screen("food_detail/{foodId}", "Food Detail") {

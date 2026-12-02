@@ -17,7 +17,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.rollsempire.app.ui.navigation.Screen
+import com.rollsempire.app.viewmodel.AuthViewModel
 import com.rollsempire.app.ui.theme.DarkMaroon
 import com.rollsempire.app.ui.theme.DeepBrown
 import com.rollsempire.app.ui.theme.GoldAccent
@@ -25,7 +27,7 @@ import com.rollsempire.app.ui.theme.SoftCream
 import kotlinx.coroutines.delay
 
 @Composable
-fun SplashScreen(navController: NavController) {
+fun SplashScreen(navController: NavController, authViewModel: AuthViewModel) {
     val infiniteTransition = rememberInfiniteTransition(label = "pulse")
     val scale by infiniteTransition.animateFloat(
         initialValue = 0.9f,
@@ -36,11 +38,18 @@ fun SplashScreen(navController: NavController) {
         ),
         label = "scale"
     )
+    val userSession by authViewModel.userSession.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
         delay(2200)
-        navController.navigate(Screen.Home.route) {
-            popUpTo(Screen.Splash.route) { inclusive = true }
+        if (userSession.isLoggedIn) {
+            navController.navigate(Screen.Home.route) {
+                popUpTo(Screen.Splash.route) { inclusive = true }
+            }
+        } else {
+            navController.navigate(Screen.Auth.route) {
+                popUpTo(Screen.Splash.route) { inclusive = true }
+            }
         }
     }
 

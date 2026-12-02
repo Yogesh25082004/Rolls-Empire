@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.rollsempire.app.data.local.entity.CartEntity
 import com.rollsempire.app.data.repository.CartRepository
 import com.rollsempire.app.data.repository.OrderRepository
+import com.rollsempire.app.data.repository.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +26,8 @@ data class CheckoutUiState(
 
 class CheckoutViewModel(
     private val cartRepository: CartRepository,
-    private val orderRepository: OrderRepository
+    private val orderRepository: OrderRepository,
+    private val userRepository: UserRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CheckoutUiState())
@@ -66,17 +68,9 @@ class CheckoutViewModel(
 
     fun placeOrder(onSuccess: (String) -> Unit) {
         val currentState = _uiState.value
+        val userSession = userRepository.userSession.value
+        
         var isValid = true
-
-        val nameErr = if (currentState.customerName.isBlank()) {
-            isValid = false
-            "Customer name is required"
-        } else null
-
-        val phoneErr = if (currentState.phoneNumber.trim().length < 10) {
-            isValid = false
-            "Valid 10-digit phone number required"
-        } else null
 
         val addressErr = if (currentState.deliveryAddress.isBlank()) {
             isValid = false
@@ -84,8 +78,6 @@ class CheckoutViewModel(
         } else null
 
         _uiState.value = currentState.copy(
-            nameError = nameErr,
-            phoneError = phoneErr,
             addressError = addressErr
         )
 
@@ -100,8 +92,8 @@ class CheckoutViewModel(
         viewModelScope.launch {
             try {
                 val orderId = orderRepository.placeOrder(
-                    customerName = currentState.customerName.trim(),
-                    phoneNumber = currentState.phoneNumber.trim(),
+                    customerName = userSession.name,
+                    phoneNumber = userSession.phoneNumber,
                     deliveryAddress = currentState.deliveryAddress.trim(),
                     cartItems = items,
                     totalAmount = total

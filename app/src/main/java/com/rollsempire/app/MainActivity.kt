@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
     private val orderViewModel: OrderViewModel by viewModels { ViewModelFactory(application) }
     private val locationViewModel: LocationViewModel by viewModels { ViewModelFactory(application) }
     private val adminViewModel: AdminViewModel by viewModels { ViewModelFactory(application) }
+    private val authViewModel: AuthViewModel by viewModels { ViewModelFactory(application) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,7 +42,8 @@ class MainActivity : ComponentActivity() {
                     checkoutViewModel = checkoutViewModel,
                     orderViewModel = orderViewModel,
                     locationViewModel = locationViewModel,
-                    adminViewModel = adminViewModel
+                    adminViewModel = adminViewModel,
+                    authViewModel = authViewModel
                 )
             }
         }
@@ -55,7 +57,8 @@ fun MainAppScreen(
     checkoutViewModel: CheckoutViewModel,
     orderViewModel: OrderViewModel,
     locationViewModel: LocationViewModel,
-    adminViewModel: AdminViewModel
+    adminViewModel: AdminViewModel,
+    authViewModel: AuthViewModel
 ) {
     val navController = rememberNavController()
     val cartCount by menuViewModel.cartCount.collectAsStateWithLifecycle()
@@ -73,7 +76,18 @@ fun MainAppScreen(
                 .padding(innerPadding)
         ) {
             composable(Screen.Splash.route) {
-                SplashScreen(navController = navController)
+                SplashScreen(navController = navController, authViewModel = authViewModel)
+            }
+            
+            composable(Screen.Auth.route) {
+                AuthScreen(
+                    authViewModel = authViewModel,
+                    onAuthSuccess = {
+                        navController.navigate(Screen.Home.route) {
+                            popUpTo(Screen.Auth.route) { inclusive = true }
+                        }
+                    }
+                )
             }
 
             composable(Screen.Home.route) {

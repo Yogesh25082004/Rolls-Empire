@@ -111,7 +111,7 @@ fun CheckoutScreen(
                 .padding(20.dp)
         ) {
             Text(
-                text = "1. Customer & Delivery Address",
+                text = "1. Delivery Address",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = DeepBrown
@@ -119,47 +119,6 @@ fun CheckoutScreen(
             )
 
             Spacer(modifier = Modifier.height(12.dp))
-
-            // Name Field
-            OutlinedTextField(
-                value = uiState.customerName,
-                onValueChange = { checkoutViewModel.onNameChanged(it) },
-                label = { Text("Customer Full Name") },
-                leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = DarkMaroon) },
-                isError = uiState.nameError != null,
-                supportingText = {
-                    uiState.nameError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SoftCream,
-                    unfocusedContainerColor = SoftCream
-                )
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Phone Field
-            OutlinedTextField(
-                value = uiState.phoneNumber,
-                onValueChange = { checkoutViewModel.onPhoneChanged(it) },
-                label = { Text("Phone Number") },
-                leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null, tint = DarkMaroon) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                isError = uiState.phoneError != null,
-                supportingText = {
-                    uiState.phoneError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SoftCream,
-                    unfocusedContainerColor = SoftCream
-                )
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
 
             // Address Field
             OutlinedTextField(
